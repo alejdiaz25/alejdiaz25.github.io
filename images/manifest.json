@@ -83,6 +83,12 @@
     "width": 4284,
     "height": 5712
   },
+  "images/lhr-2024 upright-machined.webp": {
+    "src": "images/optimized/lhr-2024-upright-machined-1170.webp",
+    "srcset": "images/optimized/lhr-2024-upright-machined-640.webp 640w, images/optimized/lhr-2024-upright-machined-1170.webp 1170w",
+    "width": 1170,
+    "height": 1440
+  },
   "images/lhr-2024 uprightreal.png": {
     "src": "images/optimized/lhr-2024-uprightreal-1280.webp",
     "srcset": "images/optimized/lhr-2024-uprightreal-640.webp 640w, images/optimized/lhr-2024-uprightreal-1280.webp 1280w, images/optimized/lhr-2024-uprightreal-1920.webp 1920w",
