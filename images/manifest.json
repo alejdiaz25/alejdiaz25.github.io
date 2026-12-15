@@ -84,9 +84,9 @@
     "height": 5712
   },
   "images/lhr-2024 upright-machined.webp": {
-    "src": "images/optimized/lhr-2024-upright-machined-1170.webp",
-    "srcset": "images/optimized/lhr-2024-upright-machined-640.webp 640w, images/optimized/lhr-2024-upright-machined-1170.webp 1170w",
-    "width": 1170,
+    "src": "images/optimized/lhr-2024-upright-machined-1168.webp",
+    "srcset": "images/optimized/lhr-2024-upright-machined-640.webp 640w, images/optimized/lhr-2024-upright-machined-1168.webp 1168w",
+    "width": 1168,
     "height": 1440
   },
   "images/lhr-2024 uprightreal.png": {
