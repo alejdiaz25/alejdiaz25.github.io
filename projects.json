@@ -3,10 +3,18 @@
     "eyebrow": "Selected work",
     "title": "Engineering Projects",
     "link": {
-      "text": "11 projects — interactive viewer",
+      "text": "12 projects — interactive viewer",
       "href": "projects.html"
     },
     "thumbs": [
+      {
+        "id": "rotary-tribometer",
+        "img": "images/wireframe-rotary-tribometer.webp",
+        "alt": "Rotary Friction Tribometer",
+        "label": "Rotary Tribometer / SLB",
+        "width": 3840,
+        "height": 2160
+      },
       {
         "id": "rcs-3dof",
         "img": "images/wireframe-rcs-3dof.webp",
@@ -99,8 +107,121 @@
   },
   "projects": [
     {
+      "id": "rotary-tribometer",
+      "org": "SLB / ME 466E Senior Design",
+      "title": "Rotary Friction Tribometer",
+      "subtitle": "Heated Metal-on-Polymer Friction Rig",
+      "description": "Team lead on an SLB-sponsored rotary tribometer measuring metal-on-polymer friction and wear. Rotating annular 1045 steel pin on a heated PTFE specimen; reaction torque sensor and 3 load cells give μ = T / (F_N · r_eff). Owned electronics, firmware, software, analysis, sensing stand and heater block. Built for $2,300.69 of a $2,500 budget.",
+      "sections": [
+        {
+          "label": "Hardware",
+          "bullets": [
+            "Developed rig v1; led design reviews for v2.",
+            "Designed sensing stand and heater block: 3 × 100 kg load cells under a 5 N·m torque sensor, 2 in mica standoff, 2 × 100 W heaters, 3 PT100 RTDs.",
+            "Specified drive (D6374 BLDC, ODrive S1, 20:1 via 10:1 planetary + 2:1 spur) and pneumatics (50 mm bore cylinder, 5/2 valve, flow controls).",
+            "Designed all electronics: Teensy 4.1, HX711 strain-gauge amps, MAX31865 RTD boards, heater SSR, CAN motor link. Hardwired E-stop and 190 °C cutoff cut power independent of software.",
+            "Designed PSU mount and acrylic electronics enclosure."
+          ]
+        },
+        {
+          "label": "Analysis",
+          "bullets": [
+            "Python parameter model: every value sourced; unsourced values bounded low / nominal / high and swept.",
+            "Annular pin chosen by simulation: ±2.6 % μ accuracy vs ±26.8 % for a solid 10 mm pin (μ = 0.05, k = 2).",
+            "RSS uncertainty budget to JCGM 100:2008, 32 sources: ±2.79 % at μ = 0.1 (k = 2) vs SLB's ±5 %. ±4.33 % on the installed sensor's certificate.",
+            "8-state thermal model, heater PID (86° PM, 12.9 dB GM), system-ID refit script; mica sized to keep the 50 °C sensor interlock clear at 170 °C."
+          ]
+        },
+        {
+          "label": "Software",
+          "bullets": [
+            "Teensy firmware: heater PID, CAN motor control at 500 kbit/s, latched interlocks for E-stop, lost link, overheat, RTD mismatch and torque overload.",
+            "macOS / Windows desktop app (Electron + frozen Python back end): live charts, force calibration, firmware updates, automated heat-soak-tare-spin-load test. CI builds and smoke-tests installers.",
+            "μ over whole revolutions as a ratio of means; per-condition 95 % CI, repeatability, Grubbs outliers, Welch's t-test. 324 back-end tests.",
+            "STE-style operator manual.",
+            "App and manual built with AI coding tools (Claude Code). Owned requirements, architecture, rig validation and tuning, e.g. motor current limit 4.99 → 15 A after stalls at 50 and 70 psi; 4.5 N·m torque-overload stop."
+          ]
+        },
+        {
+          "label": "Testing",
+          "bullets": [
+            "Speed within 0.01 % of 50 rpm over 30 s; block held at 50.18 °C, 0.13 K SD over 5 min.",
+            "6 PTFE runs at 14.9 MPa: load held 1,030 ± 2 N (0.2 % CV).",
+            "μ rose from 10 to 50 rpm: Welch p = 0.001 (n = 4, n = 2).",
+            "95 % CI ±17 % of mean at 10 rpm, ±33 % at 50 rpm: one worn specimen and short windows; method calls for a fresh specimen and full window per run."
+          ]
+        }
+      ],
+      "specs": [
+        {
+          "key": "Role",
+          "val": "Team Lead"
+        },
+        {
+          "key": "Load",
+          "val": "Pneumatic · 1,218 N at 90 psi"
+        },
+        {
+          "key": "Drive",
+          "val": "BLDC 20:1 · 1 to 50 rpm"
+        },
+        {
+          "key": "Heat",
+          "val": "2 × 100 W PID · to 175 °C"
+        },
+        {
+          "key": "Pin",
+          "val": "1045 annulus · 13.15 × 9.21 mm"
+        },
+        {
+          "key": "Uncertainty",
+          "val": "±2.79 % at μ = 0.1 (k = 2)"
+        },
+        {
+          "key": "Cost",
+          "val": "$2,300.69 / $2,500"
+        }
+      ],
+      "software": [
+        "Onshape",
+        "Python",
+        "TypeScript / React",
+        "Electron",
+        "C++ (PlatformIO)",
+        "GitHub Actions",
+        "Blender",
+        "Claude Code"
+      ],
+      "tags": [
+        "Tribology",
+        "Uncertainty Analysis",
+        "System Identification",
+        "PID Control",
+        "Thermal Modeling",
+        "Sensor Integration",
+        "Electronics Design",
+        "Pneumatics",
+        "Design of Experiments"
+      ],
+      "preview": "images/trb-1000 iso.webp",
+      "models": [
+        {
+          "src": "assets/models/trb1000 tribometer.glb",
+          "label": "Interactive 3D"
+        }
+      ],
+      "gallery": [
+        "images/trb-1000 assembly.webp",
+        "images/trb-1000 app.webp",
+        "images/trb-1000 uncertainty.webp",
+        "images/trb-1000 showcase.webp",
+        "assets/video/trb-1000 rig.mp4"
+      ],
+      "wireframeThumbnail": "images/wireframe-rotary-tribometer.webp"
+    },
+    {
       "id": "rcs-3dof",
-      "org": "TREL — Texas Rocket Engineering Lab",
+      "org": "Texas Rocket Engineering Lab",
       "title": "3DOF Reaction Control System",
       "subtitle": "Cold Gas Nitrogen Thruster Rig",
       "description": "Sole design engineer for a new-generation 3DOF RCS test rig using cold gas nitrogen thrusters. Developed mechanical constraint equations to determine required thrust, operating pressure, and mass flow with hand calculations and MATLAB simulation. Modified TVC gimbal for pitch and yaw with 60° operating cone. Determined a 2-passage rotary union within budget and physical constraints, converting it into a controller for 8 separate fluid lines. Designed an innovative slotted rack electronics board prioritizing serviceability and ease of wiring. System validated as an inverted pendulum for attitude and roll stabilization. Conducted valve testing and thruster impulse characterization for thrust commands at 600 psi.",
@@ -582,7 +703,7 @@
     },
     {
       "id": "rc-car",
-      "org": "Machine Elements — ME 338",
+      "org": "ME 338 Machine Elements",
       "title": "RC Race Car",
       "subtitle": "Custom Timing Belt Drivetrain & Rack & Pinion Steering",
       "description": "End-to-end design, manufacture, and assembly of a high-performance RC race car. Custom axles manually machined on lathe with M4 tapped ends. Laser-cut plywood base with snap-fit wood joints, cantilever-style upright mounts, and low-pressure tires for suspension-free shock absorption. Custom 3D-printed servo-powered rack & pinion steering. RWD belt drivetrain with 3:1 gear ratio, solid rear axle, and custom 3D-printed pulleys. Ackermann steering optimized for 60° inner and 37° outer angles, achieving 0.41m turning radius. Achieved 5 m/s top speed and 19.83s qualifying time for 3rd place finish.",
