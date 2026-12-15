@@ -140,8 +140,8 @@
   "images/trb-1000 app.webp": {
     "src": "images/optimized/trb-1000-app-1280.webp",
     "srcset": "images/optimized/trb-1000-app-640.webp 640w, images/optimized/trb-1000-app-1280.webp 1280w, images/optimized/trb-1000-app-1920.webp 1920w",
-    "width": 3200,
-    "height": 2000
+    "width": 2000,
+    "height": 1047
   },
   "images/trb-1000 assembly.webp": {
     "src": "images/optimized/trb-1000-assembly-1280.webp",
