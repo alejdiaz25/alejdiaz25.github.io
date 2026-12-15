@@ -146,7 +146,7 @@
     "groups": [
       {
         "label": "Design & Analysis",
-        "tags": ["CATIA V5", "SOLIDWORKS", "AutoCAD", "Autodesk Inventor", "Fusion 360", "OnShape", "ANSYS FEA", "PolyWorks", "VAS", "Blender", "GD&T", "Uncertainty Analysis", "PID Control"]
+        "tags": ["CATIA V5", "SOLIDWORKS", "AutoCAD", "Autodesk Inventor", "Fusion 360", "OnShape", "ANSYS FEA", "PolyWorks", "VAS", "Blender", "GD&T", "Uncertainty Analysis"]
       },
       {
         "label": "Software & Data",
@@ -169,8 +169,5 @@
       { "label": "GitHub", "value": "github.com/alejdiaz25", "href": "https://github.com/alejdiaz25", "external": true },
       { "label": "Location", "value": "Austin, Texas", "static": true, "arrow": "TX" }
     ]
-  },
-  "footer": {
-    "copyright": "Alejandro Diaz — Mechanical Engineer"
   }
 }

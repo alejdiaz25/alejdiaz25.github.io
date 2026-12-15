@@ -28,8 +28,6 @@
 #left-pane::-webkit-scrollbar { width: 2px; }
 #left-pane::-webkit-scrollbar-thumb { background: var(--rule); }
 
-.left-pane-header { padding: 20px var(--gutter) 14px; border-bottom: 1px solid var(--rule); flex-shrink: 0; }
-.left-pane-header .meta { color: var(--text-faint); }
 
 .project-list { list-style: none; flex: 1; }
 

@@ -154,7 +154,7 @@
       renderCoursework(content.coursework);
       renderSkills(content.skills);
       renderContact(content.contact);
-      document.getElementById('footer-content').innerHTML = `<span>${esc(content.footer.copyright)}</span><div><a href="#coursework">Coursework</a><a href="#skills">Skills</a><a href="#hero">Back to top ${up()}</a></div>`;
+      document.getElementById('footer-content').innerHTML = `<div><a href="#coursework">Coursework</a><a href="#skills">Skills</a><a href="#hero">Back to top ${up()}</a></div>`;
       document.body.dataset.contentLoaded = 'true';
       window.initAnimations?.();
       if (location.hash) requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
