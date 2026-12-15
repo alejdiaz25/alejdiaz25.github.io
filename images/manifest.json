@@ -165,7 +165,7 @@
     "src": "images/optimized/trb-1000-uncertainty-1280.webp",
     "srcset": "images/optimized/trb-1000-uncertainty-640.webp 640w, images/optimized/trb-1000-uncertainty-1280.webp 1280w, images/optimized/trb-1000-uncertainty-1920.webp 1920w",
     "width": 2400,
-    "height": 1440
+    "height": 1720
   },
   "images/val-2021 high rate cad.png": {
     "src": "images/optimized/val-2021-high-rate-cad-1280.webp",
