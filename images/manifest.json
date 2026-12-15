@@ -137,6 +137,36 @@
     "width": 1196,
     "height": 681
   },
+  "images/trb-1000 app.webp": {
+    "src": "images/optimized/trb-1000-app-1280.webp",
+    "srcset": "images/optimized/trb-1000-app-640.webp 640w, images/optimized/trb-1000-app-1280.webp 1280w, images/optimized/trb-1000-app-1920.webp 1920w",
+    "width": 2000,
+    "height": 1047
+  },
+  "images/trb-1000 assembly.webp": {
+    "src": "images/optimized/trb-1000-assembly-1280.webp",
+    "srcset": "images/optimized/trb-1000-assembly-640.webp 640w, images/optimized/trb-1000-assembly-1280.webp 1280w, images/optimized/trb-1000-assembly-1800.webp 1800w",
+    "width": 1800,
+    "height": 2400
+  },
+  "images/trb-1000 iso.webp": {
+    "src": "images/optimized/trb-1000-iso-1280.webp",
+    "srcset": "images/optimized/trb-1000-iso-640.webp 640w, images/optimized/trb-1000-iso-1280.webp 1280w, images/optimized/trb-1000-iso-1920.webp 1920w",
+    "width": 3200,
+    "height": 3200
+  },
+  "images/trb-1000 showcase.webp": {
+    "src": "images/optimized/trb-1000-showcase-1280.webp",
+    "srcset": "images/optimized/trb-1000-showcase-640.webp 640w, images/optimized/trb-1000-showcase-1280.webp 1280w, images/optimized/trb-1000-showcase-1800.webp 1800w",
+    "width": 1800,
+    "height": 2400
+  },
+  "images/trb-1000 uncertainty.webp": {
+    "src": "images/optimized/trb-1000-uncertainty-1280.webp",
+    "srcset": "images/optimized/trb-1000-uncertainty-640.webp 640w, images/optimized/trb-1000-uncertainty-1280.webp 1280w, images/optimized/trb-1000-uncertainty-1920.webp 1920w",
+    "width": 2400,
+    "height": 1720
+  },
   "images/val-2021 high rate cad.png": {
     "src": "images/optimized/val-2021-high-rate-cad-1280.webp",
     "srcset": "images/optimized/val-2021-high-rate-cad-640.webp 640w, images/optimized/val-2021-high-rate-cad-1280.webp 1280w, images/optimized/val-2021-high-rate-cad-1780.webp 1780w",
@@ -290,6 +320,12 @@
   "images/wireframe-rear-upright.webp": {
     "src": "images/optimized/wireframe-rear-upright-1280.webp",
     "srcset": "images/optimized/wireframe-rear-upright-640.webp 640w, images/optimized/wireframe-rear-upright-1280.webp 1280w, images/optimized/wireframe-rear-upright-1920.webp 1920w, images/optimized/wireframe-rear-upright-3840.webp 3840w",
+    "width": 3840,
+    "height": 2160
+  },
+  "images/wireframe-rotary-tribometer.webp": {
+    "src": "images/optimized/wireframe-rotary-tribometer-1280.webp",
+    "srcset": "images/optimized/wireframe-rotary-tribometer-640.webp 640w, images/optimized/wireframe-rotary-tribometer-1280.webp 1280w, images/optimized/wireframe-rotary-tribometer-1920.webp 1920w, images/optimized/wireframe-rotary-tribometer-3840.webp 3840w",
     "width": 3840,
     "height": 2160
   },

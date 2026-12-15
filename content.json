@@ -126,16 +126,10 @@
     ],
     "academicProjects": [
       {
-        "label": "New Venture Mechanics — In Progress",
-        "name": "Cascade",
-        "desc": "Founding member of a class startup building an agentic AI-powered research workflow platform for university medical and life sciences researchers. Developing go-to-market strategy, key feature work, and operational infrastructure.",
-        "tags": ["AI / LLM", "Operations", "Entrepreneurship", "GTM", "Research Tech"]
-      },
-      {
         "label": "ME366J/ME466E — Senior Design",
         "name": "Rotary Friction Test Bed",
-        "desc": "Designing a tribometer-style apparatus to measure frictional torques on annular surfaces. High detail customer needs and engineering specifications that require full mechanical design, pneumatic actuator integration, and tribology data acquisition for friction characterization controlling factors such as load, speed, materials, surface geometry, and temperature.",
-        "tags": ["SOLIDWORKS", "Tribology", "Pneumatics", "Test & Measurement"]
+        "desc": "Team lead on an SLB-sponsored rotary tribometer that measures metal-on-polymer friction on an annular contact under controlled load, speed and temperature. Owned the electronics, firmware, desktop control software, uncertainty analysis, and the sensing stand and heater block; built and tested on PTFE in December 2026.",
+        "tags": ["Onshape", "Tribology", "Pneumatics", "Test & Measurement", "Uncertainty Analysis"]
       },
       {
         "label": "ME 338 — Machine Elements",
@@ -152,11 +146,11 @@
     "groups": [
       {
         "label": "Design & Analysis",
-        "tags": ["CATIA V5", "SOLIDWORKS", "AutoCAD", "Autodesk Inventor", "Fusion 360", "OnShape", "ANSYS FEA", "PolyWorks", "VAS", "Blender", "GD&T"]
+        "tags": ["CATIA V5", "SOLIDWORKS", "AutoCAD", "Autodesk Inventor", "Fusion 360", "OnShape", "ANSYS FEA", "PolyWorks", "VAS", "Blender", "GD&T", "Uncertainty Analysis"]
       },
       {
         "label": "Software & Data",
-        "tags": ["Python", "MATLAB", "Java", "Palantir Foundry", "Ontology SDK", "Power BI", "Tableau", "BusinessObjects", "Teamcenter", "Arena PLM", "Excel", "GitHub", "Jira", "Power Automate"]
+        "tags": ["Python", "MATLAB", "Java", "TypeScript", "React", "Claude Code", "Palantir Foundry", "Ontology SDK", "Power BI", "Tableau", "BusinessObjects", "Teamcenter", "Arena PLM", "Excel", "GitHub", "Jira", "Power Automate"]
       },
       {
         "label": "Manufacturing",
@@ -175,8 +169,5 @@
       { "label": "GitHub", "value": "github.com/alejdiaz25", "href": "https://github.com/alejdiaz25", "external": true },
       { "label": "Location", "value": "Austin, Texas", "static": true, "arrow": "TX" }
     ]
-  },
-  "footer": {
-    "copyright": "Alejandro Diaz — Mechanical Engineer"
   }
 }

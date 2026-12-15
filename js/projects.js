@@ -23,7 +23,8 @@
     loadSeq: 0,
     isMobile: window.innerWidth < 768,
     mobileView: 'list',
-    imageList: [],      // { src, label } for lightbox (preview + gallery)
+    slides: [],         // { src, label, kind: 'image' | 'video', lb } carousel media after the 3D slide(s)
+    imageList: [],      // { src, label } for lightbox (images only)
     lightboxIndex: 0,
     autoloadTimer: null, // deferred model auto-load (keeps the text animation smooth)
   };
@@ -46,7 +47,6 @@
   const $slideLabel = $('carousel-slide-label');
   const $stageName = $('stage-project-name');
   const $stageCounter = $('stage-slide-counter');
-  const $projectCount = $('project-count');
   const $sidePrev = $('carousel-side-prev');
   const $sideNext = $('carousel-side-next');
   const $rightPane = $('right-pane');
@@ -105,7 +105,6 @@
 
   /* ── LEFT PANE ────────────────────────────────────────── */
   function renderList() {
-    $projectCount.textContent = `${PROJECTS.length} projects`;
     PROJECTS.forEach(p => {
       const li = document.createElement('li');
       li.className = 'project-item';
@@ -113,9 +112,8 @@
       li.innerHTML = `
         <div class="item-indicator"></div>
         <div class="item-text">
-          <div class="item-org">${p.org}</div>
           <div class="item-title">${p.title}</div>
-          <div class="item-sub">${p.subtitle}</div>
+          <div class="item-org">${p.org}</div>
         </div>
         <span class="item-arrow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>`;
       li.addEventListener('click', () => selectProject(p.id, { history: true }));
@@ -132,11 +130,16 @@
     const toolsHtml = project.software.map(tool => `<li class="spec-tool">${tool}</li>`).join('');
     const tagsHtml = project.tags.map(t => `<li class="spec-tag">${t}</li>`).join('');
     const bulletsHtml = descToBullets(project.description).map(s => `<li>${s}</li>`).join('');
+    /* Optional grouped write-up: [{ label, bullets: [] }]. Bullets are explicit, never split. */
+    const sectionsHtml = (project.sections || []).map(section => `
+      <span class="spec-section-label spec-fade-item">${section.label}</span>
+      <ul class="spec-project-desc spec-fade-item">${section.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`).join('');
 
     $centerContent.innerHTML = `
       <div class="spec-project-title">${project.title}</div>
-      <div class="spec-project-org spec-fade-item">${project.org} — ${project.subtitle}</div>
+      <div class="spec-project-org spec-fade-item">${project.org} / ${project.subtitle}</div>
       <ul class="spec-project-desc spec-fade-item">${bulletsHtml}</ul>
+      ${sectionsHtml}
 
       <span class="spec-section-label spec-fade-item">Technical Data</span>
       ${project.specs.map(s => `
@@ -188,9 +191,17 @@
     $prevImg.style.display = 'none';
 
     /* Build the lightbox image list: preview + gallery */
+    /* Gallery entries ending in .mp4/.webm become muted looping video slides; the lightbox lists images only. */
+    state.slides = [];
     state.imageList = [];
-    if (project.preview) state.imageList.push({ src: project.preview, label: 'Render' });
-    (project.gallery || []).forEach((src, i) => { if (src) state.imageList.push({ src, label: `Photo ${i + 1}` }); });
+    let photoN = 0, videoN = 0;
+    const addImage = (src, label) => { state.slides.push({ src, label, kind: 'image', lb: state.imageList.length }); state.imageList.push({ src, label }); };
+    if (project.preview) addImage(project.preview, 'Render');
+    (project.gallery || []).forEach(src => {
+      if (!src) return;
+      if (/\.(mp4|webm)$/i.test(src)) state.slides.push({ src, label: `Video ${++videoN}`, kind: 'video' });
+      else addImage(src, `Photo ${++photoN}`);
+    });
 
     buildCarousel(project);
   }
@@ -204,28 +215,43 @@
     const models = project.models || [];
     const modelCount = Math.max(models.length, 1);
 
-    state.imageList.forEach((img, i) => {
+    state.slides.forEach((img, i) => {
       const slide = document.createElement('div');
       slide.className = 'carousel-slide';
       slide.id = `slide-${modelCount + i}`;
+      if (img.kind === 'video') {
+        const video = document.createElement('video');
+        video.className = 'gallery-video';
+        video.src = img.src;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.controls = true;
+        video.preload = 'metadata';
+        video.setAttribute('aria-label', `${project.title} — ${img.label}`);
+        slide.append(video);
+        $carouselWrap.appendChild(slide);
+        return;
+      }
+      const lb = img.lb;
       const image = document.createElement('img');
       image.className = 'gallery-img';
       image.loading = 'lazy';
       applyImg(image, img.src, `${project.title} — ${img.label}`);
-      image.addEventListener('click', () => openLightbox(i));
+      image.addEventListener('click', () => openLightbox(lb));
       const enlarge = document.createElement('button');
       enlarge.type = 'button';
       enlarge.className = 'enlarge-image';
       enlarge.innerHTML = `View image ${upRight()}`;
-      enlarge.addEventListener('click', () => openLightbox(i));
+      enlarge.addEventListener('click', () => openLightbox(lb));
       slide.append(image, enlarge);
       $carouselWrap.appendChild(slide);
     });
 
     /* Dots */
     $dots.innerHTML = '';
-    const modelLabels = models.length ? models.map(m => m.label) : ['3D Model — Coming Soon'];
-    const labels = [...modelLabels, ...state.imageList.map(s => s.label)];
+    const modelLabels = models.length ? models.map(m => m.label) : ['3D Model Coming Soon'];
+    const labels = [...modelLabels, ...state.slides.map(s => s.label)];
     labels.forEach((label, i) => {
       const dot = document.createElement('button');
       dot.type = 'button';
@@ -241,7 +267,7 @@
   function slideMeta(project) {
     const models = project.models || [];
     const modelCount = Math.max(models.length, 1);
-    const total = modelCount + state.imageList.length;
+    const total = modelCount + state.slides.length;
     return { models, modelCount, total };
   }
 
@@ -288,7 +314,7 @@
       } else {
         $load3dOverlay.classList.remove('visible');
         $placeholder.style.display = 'flex';
-        $placeholder.querySelector('.preview-placeholder-label').textContent = '3D Model — Coming Soon';
+        $placeholder.querySelector('.preview-placeholder-label').textContent = '3D Model Coming Soon';
       }
     } else {
       $load3dOverlay.classList.remove('visible');
@@ -296,8 +322,14 @@
 
     $dots.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === index));
 
-    const modelLabels = models.length ? models.map(m => m.label) : ['3D Model — Coming Soon'];
-    const labels = [...modelLabels, ...state.imageList.map(s => s.label)];
+    /* Only the active video plays; reduced motion leaves it paused with its controls. */
+    $carouselWrap.querySelectorAll('.gallery-video').forEach(v => {
+      if (v.closest('.carousel-slide').classList.contains('active') && !reducedMotion.matches) v.play().catch(() => {});
+      else v.pause();
+    });
+
+    const modelLabels = models.length ? models.map(m => m.label) : ['3D Model Coming Soon'];
+    const labels = [...modelLabels, ...state.slides.map(s => s.label)];
     updateControls(index, total, labels);
   }
 

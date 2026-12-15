@@ -5,10 +5,9 @@
   const canvas = document.getElementById('hero-cloud');
   const ctx = canvas?.getContext('2d', { alpha: true });
   if (!ctx) return;
-  const button = document.getElementById('hero-motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let width = 0, height = 0, frame = 0, last = 0, time = 0;
-  let visible = false, paused = false;
+  let visible = false;
   let targetX = 0, targetY = 0, pointerX = 0, pointerY = 0;
   let nextPush = .6;
   let pushes = [];
@@ -204,15 +203,12 @@
     draw();
   }
   function sync() {
-    if (!visible || document.hidden || paused || reduced.matches) releasePull();
+    if (!visible || document.hidden || reduced.matches) releasePull();
     cancelAnimationFrame(frame);
     frame = 0;
     last = 0;
-    button.hidden = reduced.matches;
-    button.textContent = paused ? 'Resume motion' : 'Pause motion';
-    button.setAttribute('aria-label', paused ? 'Resume background motion' : 'Pause background motion');
     if (reduced.matches) { pointerX = pointerY = 0; draw(); }
-    if (visible && !document.hidden && !paused && !reduced.matches) frame = requestAnimationFrame(tick);
+    if (visible && !document.hidden && !reduced.matches) frame = requestAnimationFrame(tick);
   }
   new ResizeObserver(() => {
     releasePull();
@@ -227,7 +223,7 @@
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
   hero.addEventListener('pointerdown', event => {
     if (!event.isPrimary) { releasePull(); return; }
-    if (event.button !== 0 || paused || reduced.matches || gesture
+    if (event.button !== 0 || reduced.matches || gesture
       || event.target.closest('a, button, input, select, textarea')) return;
     const bounds = hero.getBoundingClientRect();
     gesture = { id: event.pointerId, type: event.pointerType, intent: 'pending', startX: event.clientX, startY: event.clientY };
@@ -268,7 +264,7 @@
       pull.targetY = Math.tanh(dy / limit) * limit;
       return;
     }
-    if (event.pointerType === 'touch' || paused || reduced.matches) return;
+    if (event.pointerType === 'touch' || reduced.matches) return;
     const bounds = hero.getBoundingClientRect();
     targetX = (event.clientX - bounds.left) / width * 2 - 1;
     targetY = (event.clientY - bounds.top) / height * 2 - 1;
@@ -281,7 +277,6 @@
     if (gesture && !hero.hasPointerCapture(gesture.id)) releasePull();
   });
   window.addEventListener('blur', () => { releasePull(); targetX = targetY = 0; });
-  button.addEventListener('click', () => { paused = !paused; sync(); });
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
 })();

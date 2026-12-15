@@ -7,6 +7,11 @@
   const arrow = upRight();
   const number = value => String(value).padStart(2, '0');
   const projectURL = id => 'projects.html?project=' + encodeURIComponent(id);
+  /* Cards crop 16:9 renders with object-fit: cover, so the image is drawn wider
+     than its box: x4/3 in the 4:3 desktop box (44vw), x16/9 in the square
+     mobile box (85vw). sizes must describe the drawn width or the browser picks
+     a file too small and upscales it. */
+  const CARD_SIZES = '(max-width: 767px) 152vw, 59vw';
 
   function scrambleHeroName() {
     const name = document.getElementById('hero-name');
@@ -38,7 +43,7 @@
     return `<img src="${esc(asset?.src || src)}" alt="${esc(alt)}" ${sizeAttrs} loading="${eager ? 'eager' : 'lazy'}" ${eager ? 'fetchpriority="high"' : 'decoding="async"'}>`;
   }
   function sectionHead(id, label, title) {
-    return `<div class="section-heading" data-reveal><p class="meta section-label">${esc(label)}</p><h2 class="section-title" id="${id}">${title}</h2></div>`;
+    return `<div class="section-heading" data-reveal><h2 class="section-title" id="${id}">${title}</h2></div>`;
   }
   function renderWork(data) {
     const cards = data.preview.thumbs.map(thumb => {
@@ -47,7 +52,7 @@
       const projectNumber = number(data.projects.indexOf(project) + 1);
       const intro = project.description.match(/^.*?[.!?](?:\s|$)/)?.[0] || project.description;
       return `<li class="work-card"><a href="${projectURL(project.id)}">
-        <figure class="work-card-media">${photo(project.wireframeThumbnail || thumb.img, thumb.alt, '(max-width: 767px) 85vw, 44vw')}</figure>
+        <figure class="work-card-media">${photo(project.wireframeThumbnail || thumb.img, thumb.alt, CARD_SIZES)}</figure>
         <div class="work-card-body"><p class="meta work-card-meta">${projectNumber} / ${esc(project.org)}</p>
           <div class="work-card-heading"><h3>${esc(project.title)}</h3>${arrow}</div>
           <p class="work-card-caption">${esc(intro.trim())}</p>
@@ -138,7 +143,7 @@
     document.getElementById('skills-content').innerHTML = `${sectionHead('skills-heading', data.eyebrow, data.title)}<div class="skills-grid">${data.groups.map(group => `<div class="skill-group" data-reveal><h3 class="meta">${esc(group.label)}</h3><ul>${group.tags.map(tag => `<li>${esc(tag)}</li>`).join('')}</ul></div>`).join('')}</div><p class="skills-subtitle meta">${esc(data.subtitle || '')}</p>`;
   }
   function renderContact(data) {
-    document.getElementById('contact-content').innerHTML = `<p class="meta section-label">${esc(data.eyebrow)}</p><h2 class="contact-heading" id="contact-heading" data-reveal>${data.heading}</h2><div class="contact-grid"><div><p class="contact-sub">${esc(data.sub)}</p><a class="text-link" href="${esc(data.resumeHref)}" target="_blank" rel="noopener noreferrer">View resume ${arrow}</a></div><div class="contact-links">${data.links.map(link => link.static ? `<div class="contact-link"><span class="meta">${esc(link.label)}</span><span>${esc(link.value)}</span></div>` : `<a class="contact-link" href="${esc(link.href)}" ${link.external ? 'target="_blank" rel="noopener noreferrer"' : ''}><span class="meta">${esc(link.label)}</span><span>${esc(link.value)}</span>${arrow}</a>`).join('')}</div></div>`;
+    document.getElementById('contact-content').innerHTML = `<h2 class="contact-heading" id="contact-heading" data-reveal>${data.heading}</h2><div class="contact-grid"><div><p class="contact-sub">${esc(data.sub)}</p><a class="text-link" href="${esc(data.resumeHref)}" target="_blank" rel="noopener noreferrer">View resume ${arrow}</a></div><div class="contact-links">${data.links.map(link => link.static ? `<div class="contact-link"><span class="meta">${esc(link.label)}</span><span>${esc(link.value)}</span></div>` : `<a class="contact-link" href="${esc(link.href)}" ${link.external ? 'target="_blank" rel="noopener noreferrer"' : ''}><span class="meta">${esc(link.label)}</span><span>${esc(link.value)}</span>${arrow}</a>`).join('')}</div></div>`;
   }
   Promise.all([readJSON('content.json'), readJSON('projects.json'), readJSON('images/manifest.json').catch(() => ({}))])
     .then(([content, projects, manifest]) => {
@@ -149,7 +154,7 @@
       renderCoursework(content.coursework);
       renderSkills(content.skills);
       renderContact(content.contact);
-      document.getElementById('footer-content').innerHTML = `<span>${esc(content.footer.copyright)}</span><div><a href="#coursework">Coursework</a><a href="#skills">Skills</a><a href="#hero">Back to top ${up()}</a></div>`;
+      document.getElementById('footer-content').innerHTML = `<div><a href="#coursework">Coursework</a><a href="#skills">Skills</a><a href="#hero">Back to top ${up()}</a></div>`;
       document.body.dataset.contentLoaded = 'true';
       window.initAnimations?.();
       if (location.hash) requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());

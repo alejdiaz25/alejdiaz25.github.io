@@ -150,6 +150,15 @@ function buildPageHTML(glbUrl, preset, rotationY) {
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+
+/* WebGL lines are always 1 device px: at 4K they shrink to faint hairlines in
+   the 1280/1920 derivatives. Fat lines sized to the render keep every
+   derivative crisp (3 px here = 1 px at 1280). */
+const EDGE_PX = ${WIDTH} / 1280;
+const WIRE_PX = EDGE_PX * 0.5;
 
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
@@ -215,25 +224,31 @@ loader.load('${glbUrl}', function(gltf) {
     metalness: 0.4,
     roughness: 0.6,
   });
-  const modelEdgeMat = new THREE.LineBasicMaterial({
+  const modelEdgeMat = new LineMaterial({
     color: 0xffffff,
+    linewidth: EDGE_PX,
     opacity: PRESET.edgeOpacity,
     transparent: true,
   });
+  modelEdgeMat.resolution.set(${WIDTH}, ${HEIGHT});
+  const wireMat = new LineMaterial({
+    color: 0xffffff,
+    linewidth: WIRE_PX,
+    opacity: PRESET.wireOpacity,
+    transparent: true,
+  });
+  wireMat.resolution.set(${WIDTH}, ${HEIGHT});
 
-  root.traverse(function(child) {
-    if (child.isMesh) {
-      child.material = modelBaseMat;
-      const edges = new THREE.EdgesGeometry(child.geometry, PRESET.edgeAngle);
-      child.add(new THREE.LineSegments(edges, modelEdgeMat));
-      if (PRESET.wireOpacity > 0) {
-        const wireMat = new THREE.LineBasicMaterial({
-          color: 0xffffff,
-          opacity: PRESET.wireOpacity,
-          transparent: true,
-        });
-        child.add(new THREE.LineSegments(new THREE.WireframeGeometry(child.geometry), wireMat));
-      }
+  /* Collect first: LineSegments2 is itself a Mesh, so adding it mid-traverse recurses. */
+  const surfaces = [];
+  root.traverse(function(child) { if (child.isMesh) surfaces.push(child); });
+  surfaces.forEach(function(child) {
+    child.material = modelBaseMat;
+    const edges = new THREE.EdgesGeometry(child.geometry, PRESET.edgeAngle);
+    child.add(new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(edges), modelEdgeMat));
+    if (PRESET.wireOpacity > 0) {
+      const wire = new THREE.WireframeGeometry(child.geometry);
+      child.add(new LineSegments2(new LineSegmentsGeometry().fromWireframeGeometry(wire), wireMat));
     }
   });
 
@@ -251,16 +266,42 @@ loader.load('${glbUrl}', function(gltf) {
 
   scene.add(group);
 
-  /* 3/4 isometric camera */
-  camera.position.set(0.6, 0.4, 1.0);
-  camera.lookAt(0, 0, 0);
+  /* 3/4 isometric camera, pulled in until the model's silhouette (its actual
+     vertices, centred on screen) fills the centre square, the 1:1 crop phones
+     see, so the cards spend their pixels on the model instead of black space. */
+  const viewDir = new THREE.Vector3(0.6, 0.4, 1.0).normalize();
+  group.updateMatrixWorld(true);
+  const pts = [];
+  surfaces.forEach(function(mesh) {
+    const pos = mesh.geometry.attributes.position;
+    const step = Math.max(1, Math.floor(pos.count / 4000));
+    for (let i = 0; i < pos.count; i += step) pts.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld));
+  });
+  const FIT_Y = 0.9, FIT_X = 0.9 * ${HEIGHT} / ${WIDTH};
+  const extent = d => {
+    camera.position.copy(viewDir).multiplyScalar(d);
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld();
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, behind = false;
+    for (const v of pts) {
+      const p = v.clone().project(camera);
+      if (Math.abs(p.z) >= 1) behind = true;
+      x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
+    }
+    return { x0, x1, y0, y1, behind };
+  };
+  const fits = d => { const e = extent(d); return !e.behind && (e.x1 - e.x0) / 2 <= FIT_X && (e.y1 - e.y0) / 2 <= FIT_Y; };
+  let lo = 0.9, hi = 10; /* model scaled to 0.8 max: every vertex stays in front past 0.9 */
+  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (fits(mid)) hi = mid; else lo = mid; }
+  const e = extent(hi);
+  camera.setViewOffset(${WIDTH}, ${HEIGHT}, (e.x0 + e.x1) / 2 * ${WIDTH} / 2, -(e.y0 + e.y1) / 2 * ${HEIGHT} / 2, ${WIDTH}, ${HEIGHT});
 
   /* Render 5 frames then signal done */
   let frameCount = 0;
   function renderLoop() {
     renderer.render(scene, camera);
     frameCount++;
-    if (frameCount < 5) {
+    if (frameCount < 1) { /* static scene: one frame is the image */
       requestAnimationFrame(renderLoop);
     } else {
       window.__RENDER_DONE = true;
@@ -347,7 +388,7 @@ async function main() {
       /* Wait for render to complete */
       await page.waitForFunction(
         '(window.__RENDER_DONE === true || window.__RENDER_ERROR)',
-        { timeout: 60000 }
+        { timeout: 600000 }
       );
 
       const renderError = await page.evaluate(() => window.__RENDER_ERROR);
