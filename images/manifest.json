@@ -149,6 +149,12 @@
     "width": 1800,
     "height": 2400
   },
+  "images/trb-1000 electronics.webp": {
+    "src": "images/optimized/trb-1000-electronics-1280.webp",
+    "srcset": "images/optimized/trb-1000-electronics-640.webp 640w, images/optimized/trb-1000-electronics-1280.webp 1280w, images/optimized/trb-1000-electronics-1500.webp 1500w",
+    "width": 1500,
+    "height": 2000
+  },
   "images/trb-1000 iso.webp": {
     "src": "images/optimized/trb-1000-iso-1280.webp",
     "srcset": "images/optimized/trb-1000-iso-640.webp 640w, images/optimized/trb-1000-iso-1280.webp 1280w, images/optimized/trb-1000-iso-1920.webp 1920w",
